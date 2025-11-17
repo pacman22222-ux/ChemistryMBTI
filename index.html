@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>オリジナル16タイプ診断</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 16px;
+      line-height: 1.6;
+    }
+    h1, h2, h3 {
+      margin-top: 1.5em;
+    }
+    .question {
+      margin-bottom: 16px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: #f7f7f7;
+    }
+    .options label {
+      margin-right: 12px;
+      display: inline-block;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      background: #2f80ed;
+      color: #fff;
+      margin-top: 16px;
+    }
+    button:hover {
+      opacity: 0.9;
+    }
+    #resultBox {
+      margin-top: 24px;
+      padding: 16px;
+      border-radius: 12px;
+      background: #eef4ff;
+    }
+    .type-code {
+      font-size: 20px;
+      font-weight: bold;
+    }
+    .type-name {
+      font-size: 20px;
+      font-weight: bold;
+      margin-top: 4px;
+    }
+    .subtitle {
+      color: #555;
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+    .companies {
+      margin-top: 8px;
+      font-weight: bold;
+    }
+    a {
+      color: #2f80ed;
+      word-break: break-all;
+    }
+    .note {
+      font-size: 12px;
+      color: #777;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <h1>オリジナル16タイプ診断</h1>
+  <p>
+    各設問について、あなたにどれくらい当てはまるか 1〜5 で答えてください。<br>
+    1: まったく当てはまらない　2: あまり当てはまらない　3: どちらともいえない　4: わりと当てはまる　5: とても当てはまる
+  </p>
+
+  <form id="testForm">
+    <!-- S軸（先輩タイプ）：Q1〜Q5 -->
+    <h2>先輩としてのふるまい</h2>
+
+    <div class="question">
+      <p>Q1. 後輩が困っていそうなとき、自分から声をかける。</p>
+      <div class="options">
+        <label><input type="radio" name="q1" value="1">1</label>
+        <label><input type="radio" name="q1" value="2">2</label>
+        <label><input type="radio" name="q1" value="3">3</label>
+        <label><input type="radio" name="q1" value="4">4</label>
+        <label><input type="radio" name="q1" value="5">5</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <p>Q2. 後輩に指示するより、自分がやった方が早いと思うことが多い。</p>
+      <div class="options">
+        <label><input type="radio" name="q2" value="1">1</label>
+        <label><input type="radio" name="q2" value="2">2</label>
+        <label><input type="radio" name="q2" value="3">3</label>
+        <label><input type="radio" name="q2" value="4">4</label>
+        <label><input type="radio" name="q2" value="5">5</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <p>Q3. 後輩に「困ったことはある？」とこちらからよく声をかける方だ。</p>
+      <div class="options">
+        <label><input type="radio" name="q3" value="1">1</label>
+        <label><input type="radio" name="q3" value="2">2</label>
+        <label><input type="radio" name="q3" value="3">3</label>
+        <label><input type="radio" name="q3" value="4">4</label>
+        <label><input type="radio" name="q3" value="5">5</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <p>Q4. 教えるときは、丁寧に順番立てて説明する方だ。</p>
+      <div class="options">
+        <label><input type="radio" name="q4" value="1">1</label>
+        <label><input type="radio" name="q4" value="2">2</label>
+        <label><input type="radio" name="q4" value="3">3</label>
+        <label><input type="radio" name="q4" value="4">4</label>
+        <label><input type="radio" name="q4" value="5">5</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <p>Q5. 後輩が失敗しても、まずはフォローに回る方だ。</p>
+      <div class="options">
+        <label><input type="radio" name="q5" value="1">1</label>
+        <label><input type="radio" name="q5" value="2">2</label>
+        <label><input type="radio" name="q5" value="3">3</label>
+        <label><input type="radio" name="q5" value="4">4</label>
+        <label><input type="radio" name="q5" value="5">5</label>
+      </div>
+    </div>
+
+    <!-- K軸（後輩スタンス）：Q6〜Q10 -->
+    <h2>後輩としてのスタンス</h2>
+
+    <div class="question">
+      <p>Q6. 分からないことは積極的に質問する方だ。</p>
+      <div class="options">
+        <label><input type="radio" name="q6" value="1">1</label>
+        <label><input type="radio" name="q6" value="2">2</label>
+        <label><input type="radio" name="q6" value="3">3</label>
+        <label><input type="radio" name="q6" value="4">4</label>
+        <label><input type="radio" name="q6" value="5">5</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <p>Q7. 新しい作業があれば、自分から挑戦したくなる。</p>
+      <div class="options">
+        <label><input type="radio" name="q7" value="1">1</label>
+        <label><input type="radio" name="q7" value="2">2</label>
+        <label><input type="radio" name="q7" value="3">3</label>
+        <label><input type="radio" name="q7" value="4">4</label>
+        <label><input type="radio" name="q7" value="5">5</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <p>Q8. 相手の言っていることに合わせた行動を取りがちだ。</p>
+      <div class="options">
+        <label><input type="radio" name="q8" value="1">1</label>
+        <label><input type="radio" name="q8" value="2">2</label>
+        <label><input type="radio" name="q8" value="3">3</label>
+        <label><input type="radio" name="q8" value="4">4</label>
+        <label><input type="radio" name="q8" value="5">5</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <p>Q9. 指示が曖昧でも、とりあえず動いてみるタイプだ。</p>
+      <div class="options">
+        <label><input type="radio" name="q9" value="1">1</label>
+        <label><input type="radio" name="q9" value="2">2</label>
+        <label><input type="radio" name="q9" value="3">3</label>
+        <label><input type="radio" name="q9" value="4">4</label>
+        <label><input type="radio" name="q9" value="5">5</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <p>Q10. 「失敗したくない」という気持ちが強い。</p>
+      <div class="options">
+        <label><input type="radio" name="q10" value="1">1</label>
+        <label><input type="radio" name="q10" value="2">2</label>
+        <label><input type="radio" name="q10" value="3">3</label>
+        <label><input type="radio" name="q10" value="4">4</label>
+        <label><input type="radio" name="q10" value="5">5</label>
+      </div>
+    </div>
+
+    <!-- D軸（同僚タイプ）：Q11〜Q15 -->
+    <h2>同僚としてのふるまい</h2>
+
+    <div class="question">
+      <p>Q11. 会議で沈黙があれば、自分が意見を出す方だ。</p>
+      <div class="options">
+        <label><input type="radio" name="q11" value="1">1</label>
+        <label><input type="radio" name="q11" value="2">2</label>
+        <label><input type="radio" name="q11" value="3">3</label>
+        <label><input type="radio" name="q11" value="4">4</label>
+        <label><input type="radio" name="q11" value="5">5</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <p>Q12. タスクが遅れていれば、自分が引き受けてでも前に進めたい。</p>
+      <div class="options">
+        <label><input type="radio" name="q12" value="1">1</label>
+        <label><input type="radio" name="q12" value="2">2</label>
+        <label><input type="radio" name="q12" value="3">3</label>
+        <label><input type="radio" name="q12" value="4">4</label>
+        <label><input type="radio" name="q12" value="5">5</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <p>Q13. 仕事では、まず安定や正確性を優先する。</p>
+      <div class="options">
+        <label><input type="radio" name="q13" value="1">1</label>
+        <label><input type="radio" name="q13" value="2">2</label>
+        <label><input type="radio" name="q13" value="3">3</label>
+        <label><input type="radio" name="q13" value="4">4</label>
+        <label><input type="radio" name="q13" value="5">5</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <p>Q14. チーム全体の調整や方向づけを任されることが多い。</p>
+      <div class="options">
+        <label><input type="radio" name="q14" value="1">1</label>
+        <label><input type="radio" name="q14" value="2">2</label>
+        <label><input type="radio" name="q14" value="3">3</label>
+        <label><input type="radio" name="q14" value="4">4</label>
+        <label><input type="radio" name="q14" value="5">5</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <p>Q15. 気配りやフォロー役として動くことが多い。</p>
+      <div class="options">
+        <label><input type="radio" name="q15" value="1">1</label>
+        <label><input type="radio" name="q15" value="2">2</label>
+        <label><input type="radio" name="q15" value="3">3</label>
+        <label><input type="radio" name="q15" value="4">4</label>
+        <label><input type="radio" name="q15" value="5">5</label>
+      </div>
+    </div>
+
+    <!-- C軸（社会性）：Q16〜Q20 -->
+    <h2>社会との関わり方</h2>
+
+    <div class="question">
+      <p>Q16. 初対面の人とも自然に話せる方だ。</p>
+      <div class="options">
+        <label><input type="radio" name="q16" value="1">1</label>
+        <label><input type="radio" name="q16" value="2">2</label>
+        <label><input type="radio" name="q16" value="3">3</label>
+        <label><input type="radio" name="q16" value="4">4</label>
+        <label><input type="radio" name="q16" value="5">5</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <p>Q17. 新しい環境や人脈を広げることが好きだ。</p>
+      <div class="options">
+        <label><input type="radio" name="q17" value="1">1</label>
+        <label><input type="radio" name="q17" value="2">2</label>
+        <label><input type="radio" name="q17" value="3">3</label>
+        <label><input type="radio" name="q17" value="4">4</label>
+        <label><input type="radio" name="q17" value="5">5</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <p>Q18. 一人の時間がないと疲れを感じる。</p>
+      <div class="options">
+        <label><input type="radio" name="q18" value="1">1</label>
+        <label><input type="radio" name="q18" value="2">2</label>
+        <label><input type="radio" name="q18" value="3">3</label>
+        <label><input type="radio" name="q18" value="4">4</label>
+        <label><input type="radio" name="q18" value="5">5</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <p>Q19. グループよりも、1対1の深い会話の方が落ち着く。</p>
+      <div class="options">
+        <label><input type="radio" name="q19" value="1">1</label>
+        <label><input type="radio" name="q19" value="2">2</label>
+        <label><input type="radio" name="q19" value="3">3</label>
+        <label><input type="radio" name="q19" value="4">4</label>
+        <label><input type="radio" name="q19" value="5">5</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <p>Q20. 周囲の反応よりも、自分の世界観や考えを優先する。</p>
+      <div class="options">
+        <label><input type="radio" name="q20" value="1">1</label>
+        <label><input type="radio" name="q20" value="2">2</label>
+        <label><input type="radio" name="q20" value="3">3</label>
+        <label><input type="radio" name="q20" value="4">4</label>
+        <label><input type="radio" name="q20" value="5">5</label>
+      </div>
+    </div>
+
+    <!-- 補強質問：Q21〜Q25 -->
+    <h2>その他の傾向</h2>
+
+    <div class="question">
+      <p>Q21. 役割が曖昧なとき、自然と動き出すタイプだ。</p>
+      <div class="options">
+        <label><input type="radio" name="q21" value="1">1</label>
+        <label><input type="radio" name="q21" value="2">2</label>
+        <label><input type="radio" name="q21" value="3">3</label>
+        <label><input type="radio" name="q21" value="4">4</label>
+        <label><input type="radio" name="q21" value="5">5</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <p>Q22. 人の気持ちに敏感で、相手が落ち込んでいると気になる。</p>
+      <div class="options">
+        <label><input type="radio" name="q22" value="1">1</label>
+        <label><input type="radio" name="q22" value="2">2</label>
+        <label><input type="radio" name="q22" value="3">3</label>
+        <label><input type="radio" name="q22" value="4">4</label>
+        <label><input type="radio" name="q22" value="5">5</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <p>Q23. 仕事では、自分なりの工夫や改善案を考える方だ。</p>
+      <div class="options">
+        <label><input type="radio" name="q23" value="1">1</label>
+        <label><input type="radio" name="q23" value="2">2</label>
+        <label><input type="radio" name="q23" value="3">3</label>
+        <label><input type="radio" name="q23" value="4">4</label>
+        <label><input type="radio" name="q23" value="5">5</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <p>Q24. 急な変化よりも、予定通りに進む方が安心する。</p>
+      <div class="options">
+        <label><input type="radio" name="q24" value="1">1</label>
+        <label><input type="radio" name="q24" value="2">2</label>
+        <label><input type="radio" name="q24" value="3">3</label>
+        <label><input type="radio" name="q24" value="4">4</label>
+        <label><input type="radio" name="q24" value="5">5</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <p>Q25. 一人で集中する時間の方が、成果を出しやすい。</p>
+      <div class="options">
+        <label><input type="radio" name="q25" value="1">1</label>
+        <label><input type="radio" name="q25" value="2">2</label>
+        <label><input type="radio" name="q25" value="3">3</label>
+        <label><input type="radio" name="q25" value="4">4</label>
+        <label><input type="radio" name="q25" value="5">5</label>
+      </div>
+    </div>
+
+    <button type="button" onclick="calcAndShow()">診断する</button>
+  </form>
+
+  <div id="resultBox" style="display:none;">
+    <div class="type-code" id="typeCode"></div>
+    <div class="type-name" id="typeName"></div>
+    <div class="subtitle" id="typeAxes"></div>
+    <p id="typeDescription"></p>
+    <p class="companies" id="typeCompanies"></p>
+    <h3>結果リンク</h3>
+    <p>このページのURLにタイプコードを付けて共有できます（例：<code>?type=tmdr</code>）。</p>
+    <p id="shareUrlBox"></p>
+    <p><a id="lineShareLink" href="#" target="_blank">LINEで結果リンクをシェアする</a></p>
+    <p class="note">※企業名はあくまで「こういう風土が合いそう」というイメージです。</p>
+  </div>
+
+  <script>
+    // 質問ごとの軸と「高いほどどちら側か」を定義
+    // axis: 'S','K','D','C'
+    // positive: 1 or 2 （5寄りの回答がどちら側に寄与するか）
+    const questionsMeta = [
+      {axis: 'S', positive: 1}, // Q1
+      {axis: 'S', positive: 1}, // Q2
+      {axis: 'S', positive: 1}, // Q3
+      {axis: 'S', positive: 1}, // Q4
+      {axis: 'S', positive: 1}, // Q5
+      {axis: 'K', positive: 1}, // Q6
+      {axis: 'K', positive: 1}, // Q7
+      {axis: 'K', positive: 2}, // Q8
+      {axis: 'K', positive: 1}, // Q9
+      {axis: 'K', positive: 2}, // Q10
+      {axis: 'D', positive: 1}, // Q11
+      {axis: 'D', positive: 1}, // Q12
+      {axis: 'D', positive: 2}, // Q13
+      {axis: 'D', positive: 1}, // Q14
+      {axis: 'D', positive: 2}, // Q15
+      {axis: 'C', positive: 1}, // Q16
+      {axis: 'C', positive: 1}, // Q17
+      {axis: 'C', positive: 2}, // Q18
+      {axis: 'C', positive: 2}, // Q19
+      {axis: 'C', positive: 2}, // Q20
+      {axis: 'D', positive: 1}, // Q21
+      {axis: 'D', positive: 2}, // Q22
+      {axis: 'K', positive: 1}, // Q23
+      {axis: 'K', positive: 2}, // Q24
+      {axis: 'C', positive: 2}  // Q25
+    ];
+
+    // 各タイプ情報（コード → 名前・詳細説明・企業例）
+    const typeData = {
+      "tmdr": {
+        name: "現場のカリスマリーダー",
+        axes: "S1-K1-D1-C1",
+        description: "あなたは、自然と周囲を巻き込み、チームを前へと押し出す力を持った生まれつきの現場型リーダータイプです。後輩に対しては面倒見がよく、困ったときには迷わず手を差し伸べる姉御肌・兄貴肌。一方で、前向きな主体性が強いため、自分から仕事を取りに行き、組織全体を動かすことにも抵抗がありません。同僚にとっては頼りがいのある存在で、あなたが場にいるだけで空気が明るくなり、プロジェクトが加速します。社会に対しても積極的に関わり、新しい出会いや環境を楽しめるタイプ。変化に強く、困難に直面しても「とりあえずやってみよう」と前へ進む行動力が最大の武器です。",
+        companies: "向いていそうな企業風土の例：若手に権限を与え、挑戦を歓迎する化学・素材系メーカー（例：旭化成、花王、三菱ケミカル など）"
+      },
+      "tmdu": {
+        name: "静かなる戦略リーダー",
+        axes: "S1-K1-D1-C2",
+        description: "あなたは、面倒見の良さと戦略的思考を両立した“静かな統率者”タイプです。後輩とは適度な距離を保ちつつも、必要な場面では確実に支え、相手の成長を長期的に見守ります。主体性が高く、自分で考えた方が納得できるため、行動も自発的。同僚に対しては感情ではなくロジックで方向性を示すため、あなたの助言は説得力があります。社会的には控えめで深く考える時間を好みますが、一度腹が決まれば着実に成果へつなげる継続力の持ち主。派手さはないが、チームが迷ったときに静かに舵を取ってくれる頼もしい存在です。",
+        companies: "向いていそうな企業風土の例：ロジックと長期視点を重視する研究開発型メーカー（例：住友化学、三井化学、JNC など）"
+      },
+      "tmor": {
+        name: "ムードメーカー支援者",
+        axes: "S1-K1-D2-C1",
+        description: "あなたは、優れた共感力と明るい雰囲気づくりで“チームを温かく支える存在”です。後輩にはとても親切で、教える場面では相手の不安を上手に吸収しながら成長を後押しします。主体的に動くことも得意ですが、同僚に対しては前に出るより「相手を活かす」サポート型として働くことが多いでしょう。外向的で周囲とのコミュニケーションを楽しめるため、あなたがいるチームは自然と笑顔が増え、協力しやすい雰囲気が生まれます。派手な称賛を求めない控えめさと、人の役に立ちたいという気持ちが、あなたの魅力を形づくっています。",
+        companies: "向いていそうな企業風土の例：人柄やチームワークを重視する生活・消費財系メーカー（例：花王、ライオン、P&G系日本法人 など）"
+      },
+      "tmou": {
+        name: "知的サポートスペシャリスト",
+        axes: "S1-K1-D2-C2",
+        description: "あなたは“深く考え、そっと支える知的安定剤”のような存在です。後輩にとっては丁寧で落ち着いた先輩であり、焦らずに理解する時間を与えながら成長を支援します。主体性は高く、自分の専門分野に関しては自ら学び続ける姿勢を貫きます。同僚に対しては派手な主張はしませんが、必要な場面での鋭い指摘や確かな技術サポートは信頼を勝ち取ります。社会的には控えめで、広い交流より深い探究を好むタイプ。静かだが芯が強く、じっくり型のプロジェクトで大きな力を発揮します。",
+        companies: "向いていそうな企業風土の例：専門性を尊重し、落ち着いた環境で技術を磨けるメーカー（例：信越化学、東レ、宇部興産 など）"
+      },
+      "tkdr": {
+        name: "面倒見の良いオーガナイザー",
+        axes: "S1-K2-D1-C1",
+        description: "あなたは“現場をまとめるオーガナイザー”として非常に優れたタイプです。後輩には親身で丁寧に接し、ルールや仕事の基本を分かりやすく説明できる頼もしさがあります。慎重で確実性を重視するため、プロジェクトにおいてはミスを未然に防ぐ安定感を提供します。同僚に対しては計画性と実行力で引っ張り、外向的な性質から部署を横断した調整も得意。社会に対しても柔軟に関わり、誰とでも話しやすい雰囲気を持っています。安定感と調整力を兼ね備え、チームの基盤を整えるプロフェッショナルです。",
+        companies: "向いていそうな企業風土の例：安全・品質を重視しつつ、現場力を評価するメーカー（例：積水化学、DIC、AGC など）"
+      },
+      "tkdu": {
+        name: "論理派アドバイザー",
+        axes: "S1-K2-D1-C2",
+        description: "あなたは、知的で落ち着いた“ロジック主導のアドバイザー”タイプです。後輩に対しては親切ではあるものの、必要以上に干渉せず、相手のペースを尊重する大人の距離感を保ちます。慎重でありながら、同僚には論理的な分析や客観的な判断を提供し、プロジェクトを正しく導く参謀役として活躍します。社会的には控えめで、自分の世界で深い理解を積み重ねることを好む傾向があります。あなたの判断はブレないため、組織の中でも“頼れる知恵袋”として信頼される存在です。",
+        companies: "向いていそうな企業風土の例：技術・データ・論理を重視する研究開発主導のメーカー（例：富士フイルム、クラレ、JSR など）"
+      },
+      "tkor": {
+        name: "縁の下の盛り上げ役",
+        axes: "S1-K2-D2-C1",
+        description: "あなたは、穏やかで優しい空気を持つ“裏方の盛り上げ役”です。後輩に対しては非常に思いやり深く、相手が安心して質問できる雰囲気を自然に作り出します。慎重な性格で、自信のない後輩に対しても丁寧に寄り添うサポーター。同僚には気配りを欠かさず、外向的で明るいため、チームを和ませる潤滑油として活躍します。派手さはありませんが、あなたがいると組織全体の居心地がよくなり、皆が本来の力を発揮できるようになります。",
+        companies: "向いていそうな企業風土の例：人を大切にし、穏やかな人間関係を重視するメーカー（例：花王、ライオン など）"
+      },
+      "tkou": {
+        name: "静穏な調整マスター",
+        axes: "S1-K2-D2-C2",
+        description: "あなたは、“静かに職場を整える調整マスター”です。後輩との関わりは丁寧で落ち着きがあり、感情的な衝突を避けつつ信頼関係を築きます。慎重な姿勢でミスを防ぎ、同僚との協力関係をじっくり築くため、周囲が安心して相談できる存在です。社会的にも控えめで、一つのプロセスを着実に積み上げることが得意。派手な結果よりも“確実性”を重視する傾向があります。あなたの存在は、チームに安定と落ち着きをもたらす重要な基盤となるでしょう。",
+        companies: "向いていそうな企業風土の例：安全第一で、着実な改善を続ける現場志向メーカー（例：日本触媒、東ソー、宇部興産 など）"
+      },
+      "fmdr": {
+        name: "自由奔放エース",
+        axes: "S2-K1-D1-C1",
+        description: "あなたは、自由と革新を好む“天性のエースプレイヤー”です。後輩に対しては必要以上に干渉せず、相手の自主性を尊重するスタンス。主体性が高く、自分のアイデアを形にしていくパワーが強いため、新しい挑戦にも臆しません。同僚に対しては突破力とスピード感をもって牽引するタイプ。外向的で発想も豊かで、変化の多い環境の方がむしろ能力を発揮します。ルールに縛られすぎるとやる気が下がるため、自由度の高い環境がよく合います。",
+        companies: "向いていそうな企業風土の例：新規事業・新素材開発に積極的で自由度の高い企業（例：ソニーグループの素材関連事業、旭化成の新事業領域 など）"
+      },
+      "fmdu": {
+        name: "孤高のクリエイティブリーダー",
+        axes: "S2-K1-D1-C2",
+        description: "あなたは、“静かに深く考え抜くクリエイティブリーダー”です。後輩に対しては必要なときにだけ的確な助言を送り、自主性を尊重するスタイル。主体性が高く、自分のアイデアを深めて形にする探究心があります。同僚には派手な主張はしないものの、深い洞察と緻密な分析で方向性を提示し、静かなリーダーシップを発揮します。社会的には控えめですが、独自の視点を持つため、技術・研究・企画など専門領域で大きな力を発揮します。",
+        companies: "向いていそうな企業風土の例：技術力で勝負し、専門家の裁量が大きいメーカー（例：信越化学、日東電工、富士フイルム など）"
+      },
+      "fmor": {
+        name: "マイペース協調者",
+        axes: "S2-K1-D2-C1",
+        description: "あなたは、柔らかい雰囲気をまとった“マイペース調和型”です。後輩には優しく、必要な時だけ手を差し伸べ、過干渉しないスタンス。主体性はあるが、自分のペースを崩しすぎない範囲での行動を好みます。同僚には協調的で、人の気持ちを察して場を整えるのが得意。社会に対しても自然体で関わり、緊張せずに相手と距離を縮めます。プレッシャーよりも「安心できる環境」で力を発揮しやすく、どのチームからも好かれる存在です。",
+        companies: "向いていそうな企業風土の例：フラットで協調的なカルチャーを持つメーカー（例：花王、東レ など）"
+      },
+      "fmou": {
+        name: "静かに燃える職人気質",
+        axes: "S2-K1-D2-C2",
+        description: "あなたは、“黙々と深く追求する職人タイプ”です。後輩への干渉は少ないものの、相談された時の的確なアドバイスは非常に信頼されます。主体性があり、興味ある領域では自らどんどん深掘りしていく集中力が武器。同僚には控えめながら丁寧に対応し、派手な場より“静かな環境”を好む傾向があります。社会に対しては広く浅くというより、狭く深く関わるタイプで、技術・研究・分析などの領域で真価を発揮します。",
+        companies: "向いていそうな企業風土の例：じっくりと技術を極められる老舗メーカー（例：宇部興産、昭和電工、信越化学 など）"
+      },
+      "fkdr": {
+        name: "控えめな実力者",
+        axes: "S2-K2-D1-C1",
+        description: "あなたは、慎重で真面目な“実力派プレイヤー”です。後輩には適度な距離を持ちながらも、必要なときには確実に助ける頼もしさがあります。慎重で確実性を重視しつつも、やると決めたことには実力で結果を出すタイプ。同僚には控えめながらも積極的に前へ進める推進力を発揮し、外向的で周囲と柔軟に交流できます。派手に目立つよりも、安定した成果と信頼で評価されるタイプです。",
+        companies: "向いていそうな企業風土の例：安定と挑戦のバランスが取れた総合化学メーカー（例：三井化学、AGC など）"
+      },
+      "fkdu": {
+        name: "沈思のブレーン",
+        axes: "S2-K2-D1-C2",
+        description: "あなたは、“静かな頭脳”とも言える分析力の高いタイプです。後輩との距離感は落ち着いており、相手を急かさずゆっくり育てる傾向があります。慎重で深く考える性質から、同僚には鋭く的確な助言を行い、プロジェクトを知的に支える参謀役として活躍します。社会との関係は控えめですが、その内面には強い探究心があり、じっくり取り組む仕事で能力を最大限に発揮します。",
+        companies: "向いていそうな企業風土の例：R&Dを重視し、専門家が存分に考えられるメーカー（例：富士フイルム、日東電工、東レ など）"
+      },
+      "fkor": {
+        name: "穏やかサポーター",
+        axes: "S2-K2-D2-C1",
+        description: "あなたは、“優しく穏やかな雰囲気を持つ協調型サポーター”です。後輩に対しては過干渉せず、相手が安心して学べる空気をつくるのが得意。慎重で落ち着いており、同僚には気配りと協力で貢献します。外向的ではあるため、チームを和ませ、人間関係の潤滑油となるタイプ。争いを好まず、穏やかな環境で最大の力を発揮します。",
+        companies: "向いていそうな企業風土の例：調和・人間関係の良さを重視するメーカー（例：花王、ライオン、クラレ など）"
+      },
+      "fkou": {
+        name: "落ち着きの哲学者",
+        axes: "S2-K2-D2-C2",
+        description: "あなたは、“物事を深く静かに考える哲学者タイプ”です。後輩には無理に教え込むことはせず、相手のペースに合わせた丁寧な対応を行います。慎重で思慮深く、同僚との関係も穏やかで争いを避けるスタイル。社会に対しては控えめですが、興味ある分野では高い集中力を発揮し、専門性を深めていくことに喜びを感じます。静かな環境でこそ力を伸ばすタイプです。",
+        companies: "向いていそうな企業風土の例：静かな研究環境や分析業務が多いメーカー（例：信越化学、東レ、宇部興産 など）"
+      }
+    };
+
+    function calcAndShow() {
+      const form = document.getElementById('testForm');
+      const scores = {
+        S: {1: 0, 2: 0},
+        K: {1: 0, 2: 0},
+        D: {1: 0, 2: 0},
+        C: {1: 0, 2: 0}
+      };
+
+      // 回答チェックとスコア計算
+      for (let i = 1; i <= 25; i++) {
+        const name = 'q' + i;
+        const selected = form.querySelector('input[name="' + name + '"]:checked');
+        if (!selected) {
+          alert('Q' + i + ' が未回答です');
+          return;
+        }
+        const value = parseInt(selected.value, 10); // 1〜5
+        const meta = questionsMeta[i - 1];
+        const axis = meta.axis;
+        const positiveSide = meta.positive; // 1 or 2
+
+        if (value > 3) {
+          // 高いほど positiveSide に加点
+          scores[axis][positiveSide] += (value - 3);
+        } else if (value < 3) {
+          // 低いほど逆側に加点
+          const otherSide = positiveSide === 1 ? 2 : 1;
+          scores[axis][otherSide] += (3 - value);
+        }
+        // 3は中立で加点なし
+      }
+
+      // 軸ごとの最終判定（同点なら 1 を優先）
+      const Sside = scores.S[1] >= scores.S[2] ? 1 : 2;
+      const Kside = scores.K[1] >= scores.K[2] ? 1 : 2;
+      const Dside = scores.D[1] >= scores.D[2] ? 1 : 2;
+      const Cside = scores.C[1] >= scores.C[2] ? 1 : 2;
+
+      // tmdr / fkou ルールで4文字コード生成
+      const oneSet = ['t', 'm', 'd', 'r']; // 1のとき
+      const twoSet = ['f', 'k', 'o', 'u']; // 2のとき
+
+      const code =
+        (Sside === 1 ? oneSet[0] : twoSet[0]) +
+        (Kside === 1 ? oneSet[1] : twoSet[1]) +
+        (Dside === 1 ? oneSet[2] : twoSet[2]) +
+        (Cside === 1 ? oneSet[3] : twoSet[3]);
+
+      const data = typeData[code];
+
+      const resultBox = document.getElementById('resultBox');
+      const typeCodeEl = document.getElementById('typeCode');
+      const typeNameEl = document.getElementById('typeName');
+      const typeAxesEl = document.getElementById('typeAxes');
+      const typeDescEl = document.getElementById('typeDescription');
+      const typeCompEl = document.getElementById('typeCompanies');
+      const shareUrlBox = document.getElementById('shareUrlBox');
+      const lineShareLink = document.getElementById('lineShareLink');
+
+      typeCodeEl.textContent = "タイプコード: " + code;
+      if (data) {
+        typeNameEl.textContent = data.name;
+        typeAxesEl.textContent = "軸の組み合わせ: " + data.axes;
+        typeDescEl.textContent = data.description;
+        typeCompEl.textContent = data.companies;
+      } else {
+        typeNameEl.textContent = "未知のタイプ";
+        typeAxesEl.textContent = "";
+        typeDescEl.textContent = "まだ定義されていないタイプコードです。";
+        typeCompEl.textContent = "";
+      }
+
+      // 現在のURLに ?type=code を付けたシェア用URL
+      const baseUrl = location.href.split('?')[0]; // ?より前
+      const shareUrl = baseUrl + '?type=' + encodeURIComponent(code);
+      shareUrlBox.innerHTML = '<a href="' + shareUrl + '" target="_blank">' + shareUrl + '</a>';
+
+      // LINEシェアリンク
+      const lineUrl = 'https://social-plugins.line.me/lineit/share?url=' + encodeURIComponent(shareUrl);
+      lineShareLink.href = lineUrl;
+
+      resultBox.style.display = 'block';
+      // 結果までスクロール
+      resultBox.scrollIntoView({behavior: 'smooth'});
+    }
+
+    // すでに ?type=xxx がついている場合は、直接結果だけ表示できるようにしておく
+    (function showFromQuery() {
+      const params = new URLSearchParams(location.search);
+      const type = params.get('type');
+      if (!type) return;
+      const data = typeData[type];
+      if (!data) return;
+
+      const resultBox = document.getElementById('resultBox');
+      const typeCodeEl = document.getElementById('typeCode');
+      const typeNameEl = document.getElementById('typeName');
+      const typeAxesEl = document.getElementById('typeAxes');
+      const typeDescEl = document.getElementById('typeDescription');
+      const typeCompEl = document.getElementById('typeCompanies');
+      const shareUrlBox = document.getElementById('shareUrlBox');
+      const lineShareLink = document.getElementById('lineShareLink');
+
+      typeCodeEl.textContent = "タイプコード: " + type;
+      typeNameEl.textContent = data.name;
+      typeAxesEl.textContent = "軸の組み合わせ: " + data.axes;
+      typeDescEl.textContent = data.description;
+      typeCompEl.textContent = data.companies;
+
+      const baseUrl = location.href.split('?')[0];
+      const shareUrl = baseUrl + '?type=' + encodeURIComponent(type);
+      shareUrlBox.innerHTML = '<a href="' + shareUrl + '" target="_blank">' + shareUrl + '</a>';
+
+      const lineUrl = 'https://social-plugins.line.me/lineit/share?url=' + encodeURIComponent(shareUrl);
+      lineShareLink.href = lineUrl;
+
+      resultBox.style.display = 'block';
+    })();
+  </script>
+</body>
+</html>
